@@ -1,12 +1,13 @@
 {
-  "name": "@cad0p/pi-deepinfra-provider",
+  "name": "@hshankar/pi-deepinfra-provider",
   "version": "0.1.5",
-  "description": "DeepInfra provider for pi: dynamic model catalog, full reasoning-effort thinking levels (max included), vision, monthly billing footer (fork of pi-deepinfra)",
+  "description": "DeepInfra provider for pi: live model catalog, service tiers (flex/priority) as selectable models, full reasoning-effort thinking levels (max included), vision, and costs that match the invoice (fork of pi-deepinfra)",
   "type": "module",
   "license": "MIT",
   "author": "puetsua",
   "contributors": [
-    "Pier Carlo Cadoppi <dev@pcad.it> (https://github.com/cad0p)"
+    "Pier Carlo Cadoppi <dev@pcad.it> (https://github.com/cad0p)",
+    "Hari Menon (https://github.com/hshankar)"
   ],
   "keywords": [
     "pi-package",
@@ -32,11 +33,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cad0p/pi-deepinfra-provider.git"
+    "url": "git+https://github.com/hshankar/pi-deepinfra-provider.git"
   },
-  "homepage": "https://github.com/cad0p/pi-deepinfra-provider#readme",
+  "homepage": "https://github.com/hshankar/pi-deepinfra-provider#readme",
   "bugs": {
-    "url": "https://github.com/cad0p/pi-deepinfra-provider/issues"
+    "url": "https://github.com/hshankar/pi-deepinfra-provider/issues"
   },
   "engines": {
     "node": ">=22.19.0"
@@ -60,5 +61,6 @@
     "extensions": [
       "./index.ts"
     ]
-  }
+  },
+  "packageManager": "pnpm@11.19.0+sha512.7881f3ed590d472c4a955e2b88b2121791116066dcc88cbca3849ec9b60f1bbaa6d2ccb221fa91da4e1c65bef2bcbe379365aea7ac539c7bf86dedc3a1b22dce"
 }
