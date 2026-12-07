@@ -1,4 +1,4 @@
-# @cad0p/pi-deepinfra-provider
+# pi-deepinfra-provider
 
 [DeepInfra](https://deepinfra.com) as a [pi](https://github.com/earendil-works/pi)
 provider: every chat model DeepInfra serves (90 today, from DeepSeek, Qwen, Llama,
@@ -6,21 +6,24 @@ Gemma and Mistral to hosted Claude and Gemini), discovered from the live catalog
 priced at what DeepInfra actually bills — with flex and priority selectable as models
 of their own.
 
-This package is a fork of [puetsua/pi-deepinfra](https://github.com/puetsua/pi-deepinfra);
-[Relation to upstream](#relation-to-upstream) lists what the fork changes.
+This is `hshankar`'s fork of [cad0p/pi-deepinfra-provider](https://github.com/cad0p/pi-deepinfra-provider),
+which is itself a fork of [puetsua/pi-deepinfra](https://github.com/puetsua/pi-deepinfra).
+It is installed from git; no npm release is published from this fork. See
+[Relation to upstream](#relation-to-upstream) for what the forks change.
 
 ## Install
 
-Requires [pi](https://github.com/earendil-works/pi).
+Requires [pi](https://github.com/earendil-works/pi). Install straight from this
+repository — there is no npm package for this fork:
 
 ```bash
-pi install npm:@cad0p/pi-deepinfra-provider@next
+pi install git:github.com/hshankar/pi-deepinfra-provider
 ```
 
-or from source:
+Pin any ref to install that branch or tag instead:
 
 ```bash
-pi install git:github.com/cad0p/pi-deepinfra-provider
+pi install git:github.com/hshankar/pi-deepinfra-provider@<ref>
 ```
 
 1. Authenticate — either:
@@ -38,6 +41,9 @@ pi install git:github.com/cad0p/pi-deepinfra-provider
    ```
    /model deepinfra/deepseek-ai/DeepSeek-V4.1-Flash-1017
    ```
+
+`pi update --extensions` reconciles a pinned checkout; `/reload` picks up a
+change in a running session.
 
 ## What you get
 
@@ -91,10 +97,12 @@ pi install git:github.com/cad0p/pi-deepinfra-provider
 
 ## Relation to upstream
 
-This is a fork of [puetsua/pi-deepinfra](https://github.com/puetsua/pi-deepinfra).
-Its design carries over unchanged: catalog discovery and caching, `/login`
-wiring, the `openai-completions` compat flags, and the model-mapping shape. The
-fork changes four things, each verified against the live API:
+The lineage is [puetsua/pi-deepinfra](https://github.com/puetsua/pi-deepinfra) →
+[cad0p/pi-deepinfra-provider](https://github.com/cad0p/pi-deepinfra-provider) →
+this repository. Upstream's design carries over unchanged: catalog discovery and
+caching, `/login` wiring, the `openai-completions` compat flags, and the
+model-mapping shape. The forks change four things, each verified against the live
+API:
 
 1. **Service tiers are models.** Upstream never sends `service_tier`, so every
    request runs on the default tier. The fork registers the tiers each model
@@ -128,6 +136,14 @@ pnpm test    # node --test (offline)
 See [docs/verification.md](docs/verification.md) for the CI gates and the
 live-proof checklist per change type.
 
+Publishing is not wired up for this fork — installs are from git. To cut an npm
+release anyway, `npm publish` from this directory (the manifest already names it
+`@hshankar/pi-deepinfra-provider`, carries the `pi-package` keyword, and declares
+`pi.extensions`), then `pi install npm:@hshankar/pi-deepinfra-provider@<version>`.
+
 ## License
 
-MIT — see [LICENSE](LICENSE). Original work © 2026 puetsua.
+MIT — see [LICENSE](LICENSE). Original work © 2026
+[puetsua](https://github.com/puetsua/pi-deepinfra), then
+[cad0p](https://github.com/cad0p/pi-deepinfra-provider); fork maintained in this
+repository.
